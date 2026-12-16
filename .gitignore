@@ -1,0 +1,18 @@
+# Keep manuscript sources and publisher project bundles local.
+*.[tT][eE][xX]
+*.ltx
+*.bib
+*.bbl
+*Overleaf*.zip
+*overleaf*.zip
+*.aux
+*.log
+*.out
+*.fls
+*.synctex.gz
+*.fdb_latexmk
+
+# Local Python environments and caches
+.venv/
+__pycache__/
+*.py[cod]
