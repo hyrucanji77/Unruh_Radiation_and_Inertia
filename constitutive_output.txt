@@ -1,0 +1,25 @@
+Binding: minimax error 0.400000, signed W difference -0.800000
+Lipschitz cap  0.0: minimax error 2.00000000, LP and envelope agree
+Lipschitz cap  1.0: minimax error 1.84188612, LP and envelope agree
+Lipschitz cap  2.0: minimax error 1.68377223, LP and envelope agree
+Lipschitz cap  8.0: minimax error 1.10000000, LP and envelope agree
+Lipschitz cap 50.0: minimax error 0.40000000, LP and envelope agree
+Binding contrasts 0.4, 0.6: second release 1.2, compatible=True
+Binding contrasts 0.4, 0.4: second release 0.8, compatible=False
+Binding contrasts 0.0, 0.0: second release 0.0, compatible=False
+Marked transfers: force interval [-3.500000, 3.500000]
+Angular denominator 4: slope -2.583856390, shape determinant 0.436056273
+Angular denominator 8: slope -1.291928195, shape determinant -0.327887454
+Mass balance and spectral substitution: opposite signed differences verified.
+Drive frequency 0.50: sector-preserving derivative -0.02422145, rank 2
+Drive frequency 1.00: sector-preserving derivative -0.14285714, rank 2
+Drive frequency 2.50: sector-preserving derivative -3.57142857, rank 2
+Self-force: drive phase and mean radiated power agree.
+95% simultaneous radius (8 real components): 0.393793259
+aligned  : A=5.000, R=0.200, passes=True, excludes=False
+off-axis : A=0.200, R=5.000, passes=False, excludes=True
+silent   : A=0.000, R=0.000, passes=False, excludes=False
+Ellipsoid: signal minimum 3.818620224, residual maximum 0.593793259
+Common radius: residual upper bound 1.381379776, inconclusive
+Complex contrasts, gain perturbations and one-dimensional Hotelling limit verified.
+All constitutive checks passed.
