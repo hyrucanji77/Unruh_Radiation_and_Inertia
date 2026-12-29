@@ -1,17 +1,23 @@
 # Does Unruh Radiation Generate Inertia?
 
-Henry Arellano-Peña · Version 4.3 · 29 December 2026
+Henry Arellano-Peña · Version 4.3.1 · 29 December 2026
 
 *Momentum uncertainty, horizon distance and the Planck mass*  
 *A TCGS–SEQUENTION analysis*
 
-[Read the Version 4.3 paper](Unruh_Radiation_and_Inertia_v4_3.pdf) · [Version 4.3 numerical supplement](Unruh_Radiation_and_Inertia_v4_3_Numerics.zip) · [Reproduction guide](NUMERICS.md) · [Version 4.2 archive](Unruh_Radiation_and_Inertia_v4_2_Numerics.zip)
+[Read the Version 4.3.1 paper](Unruh_Radiation_and_Inertia_v4_3_1.pdf) · [Version 4.3 numerical supplement](Unruh_Radiation_and_Inertia_v4_3_Numerics.zip) · [Reproduction guide](NUMERICS.md) · [Version 4.2 archive](Unruh_Radiation_and_Inertia_v4_2_Numerics.zip)
 
 Which information about an accelerated system is sufficient to predict its mass and its mechanical response? This paper examines the proposed conversion of momentum uncertainty into a directed impulse. It derives a sharp localization bound, tests whether the same inputs can distinguish two binding states, and specifies how to test a common mechanical response across carriers.
 
+Version 4.3.1 clarifies the coefficient in Section 2.2 and the separate system boundaries in Section 10.2. It uses the Version 4.3 numerical supplement without changes. The [previous paper](Unruh_Radiation_and_Inertia_v4_3.pdf) remains available.
+
+**Version 4.3.1 PDF SHA-256**
+
+`0129c543dcede674c177216da8ffc9f5335bf832a0fd27a58b8b2fbc62d5152c`
+
 ## Numerical releases
 
-The repository root contains the two programs and both reference outputs for Version 4.3. For an earlier version, extract its archive to a separate directory and run the instructions in that archive.
+The repository root contains the two programs and both reference outputs used by Versions 4.3 and 4.3.1. For an earlier version, extract its archive to a separate directory and run the instructions in that archive.
 
 | Version | Supplement | SHA-256 |
 |---|---|---|
@@ -21,13 +27,13 @@ The repository root contains the two programs and both reference outputs for Ver
 
 Version 4.1 used the Version 4 supplement unchanged. The [archived 4.1 repository](https://github.com/hyrucanji77/Unruh_Radiation_and_Inertia/tree/560493f01691599e9e5b934c2186e9da36efb1f5) retains the files exactly as cited in that edition.
 
-The [baseline calculation archive](https://github.com/hyrucanji77/TCGS-SEQUENTION-protocol/tree/0f9fcbe59afbe63634e466fe6d19607fb025bf0e/papers/unruh_radiation_and_inertia) contains the unchanged baseline files `verify.py` and `verification_output.txt`. The additional calculations for Version 4.3 are in [verify_constitutive.py](verify_constitutive.py) and [constitutive_output.txt](constitutive_output.txt) in this repository. The table of source passages links to Mike McCulloch’s video. The [timestamped transcript](Sources/Unruh_radiation.txt) preserves the original spelling and timestamps for source checking. The transcript and supporting articles retain their respective rights and licenses.
+The [baseline calculation archive](https://github.com/hyrucanji77/TCGS-SEQUENTION-protocol/tree/0f9fcbe59afbe63634e466fe6d19607fb025bf0e/papers/unruh_radiation_and_inertia) contains the unchanged baseline files `verify.py` and `verification_output.txt`. The additional calculations for Version 4.3 are in [verify_constitutive.py](verify_constitutive.py) and [constitutive_output.txt](constitutive_output.txt) in this repository. The [source record](#source-record) links directly to the relevant passages in Mike McCulloch’s video.
 
-Version 4.3 preserves the 101 equation numbers. Table 1 is a notation guide. Table 6 reports the fixed-gain decision probabilities. The Airy and binding examples are Tables 7 and 8. The [pinned numerical commit](https://github.com/hyrucanji77/Unruh_Radiation_and_Inertia/tree/db7721e66ba29109c6a544dc936c3ed60e29e233) contains both supplements and the exact scripts used for the article.
+Version 4.3.1 preserves the 101 equation numbers. Table 1 is a notation guide. Table 6 reports the fixed-gain decision probabilities. The Airy and binding examples are Tables 7 and 8. The [pinned numerical commit](https://github.com/hyrucanji77/Unruh_Radiation_and_Inertia/tree/db7721e66ba29109c6a544dc936c3ed60e29e233) contains both supplements and the exact scripts used for the article.
 
 ## Constitutive analysis
 
-Sections 3.4 and 5.1 specify what one mass rule can use across carriers. A change of drive that preserves the declared closed state must preserve the mass scale. A change in the subsystem boundary or its internal preparation may change the mass. Section 10.2 states the binding test. Its numerical examples use constructed inputs and leave the physical scale rule open.
+Sections 3.4 and 5.1 specify what one mass rule can use across carriers. A change of drive that preserves the declared closed state must preserve the mass scale. A change in the subsystem boundary or its internal preparation may change the mass. Section 10.2 evaluates each isolated body within its own system boundary, using the same convention for both bodies and taking their mutual interaction energy to zero in the separated limit. Its numerical examples use constructed inputs and leave the physical scale rule open.
 
 Appendix A includes the simultaneous decision for uncertain gains, separate tests for fixed gains, unequal precision in orthogonal subspaces and power calculations. The extended verification program checks the unequal-precision thresholds by noncentral chi-square quantiles and independent Gaussian integration.
 
@@ -35,7 +41,7 @@ Appendix A includes the simultaneous decision for uncertain gains, separate test
 
 All 101 numbered equations use consecutive numbers in manuscript order. [equation_numbers.csv](equation_numbers.csv) gives the corresponding Version 3 and Version 4.3 numbers, including the formerly lettered equations. Citations to other papers follow their own numbering.
 
-| Result | Version 4.3 |
+| Result | Versions 4.3 and 4.3.1 |
 |---|---|
 | Theorem 1, sufficiency of a record and sharp worst-case error | (14)–(16) |
 | Constitutive scale and mass ratios | (34)–(35) |
@@ -48,6 +54,8 @@ All 101 numbered equations use consecutive numbers in manuscript order. [equatio
 ## Source record
 
 Mike McCulloch, [*Unruh Radiation Makes Mass*](https://www.youtube.com/watch?v=t88Ffa1RqPA), Mike McCulloch YouTube channel, 16 December 2026, 8 min 54 s. Reference [1] cites this presentation. Its YouTube transcript has 66 timestamped entries from 0:07 to 8:37. The equations in the article reconstruct the argument from the sequence of claims. The captions contain transcription errors in several technical terms.
+
+The caption at [6:59](https://www.youtube.com/watch?v=t88Ffa1RqPA&t=419s) could suggest half the Planck mass. Equation (6) uses the full Planck mass shown at [7:05](https://www.youtube.com/watch?v=t88Ffa1RqPA&t=425s) and [8:01](https://www.youtube.com/watch?v=t88Ffa1RqPA&t=481s), consistent with the expression at [5:44](https://www.youtube.com/watch?v=t88Ffa1RqPA&t=344s) after substituting the acceleration length.
 
 | Table 2 | Passage |
 |---|---|
@@ -116,8 +124,8 @@ The dates below refer to the manuscripts. A catalogue or landing page may carry 
 
 ## Suggested citation
 
-Arellano-Peña, H. (2026). *Does Unruh Radiation Generate Inertia? Momentum uncertainty, horizon distance and the Planck mass. A TCGS–SEQUENTION analysis*. [Version 4.3](Unruh_Radiation_and_Inertia_v4_3.pdf). [Verification programs and reference outputs](Unruh_Radiation_and_Inertia_v4_3_Numerics.zip).
+Arellano-Peña, H. (2026). *Does Unruh Radiation Generate Inertia? Momentum uncertainty, horizon distance and the Planck mass. A TCGS–SEQUENTION analysis*. [Version 4.3.1](Unruh_Radiation_and_Inertia_v4_3_1.pdf). [Verification programs and reference outputs](Unruh_Radiation_and_Inertia_v4_3_Numerics.zip).
 
 ## Attribution
 
-© 2026 Henry Arellano-Peña. The article and verification code are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The source video and its captions retain their own rights and are excluded from that license.
+© 2026 Henry Arellano-Peña. The article and verification code are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The full license text is in [LICENSE](LICENSE). The video, its captions and the supporting articles retain their respective rights and licenses.
