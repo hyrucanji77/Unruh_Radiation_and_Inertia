@@ -1,10 +1,12 @@
 # Does Unruh Radiation Generate Inertia?
 
-## Numerical supplement for Version 4.4
+## Reproducing Version 4.5.2
 
 Henry Arellano-Peña · 29 December 2026
 
-This archive contains the three verification programs and their reference outputs. They use constructed comparisons and published constants. All calculations run locally after installation. The reference environment used Python 3.12.16, NumPy 2.3.5 and SciPy 1.17.0.
+The [paper](Unruh_Radiation_and_Inertia_v4_5_2.pdf) identifies the [complete numerical supplement](Unruh_Radiation_and_Inertia_v4_4_Numerics.zip) on page 54. The archive keeps its original filename and guide. The programs, dependencies, six-file checksum manifest and reference outputs here match the archive byte for byte.
+
+The three programs use constructed comparisons and published constants. All calculations run offline after installation. The reference environment used Python 3.12.16, NumPy 2.3.5 and SciPy 1.17.0.
 
 ## Reproduction
 
@@ -21,7 +23,7 @@ Compare the output with `verification_output.txt`, `constitutive_output.txt` and
 
 ## Scope of verification
 
-| Passage in Version 4.4 | Calculation |
+| Passage in Version 4.5.2 | Calculation |
 |---|---|
 | §§2, 4–9 and Appendix B.1–B.2 | Baseline script. Physical scales, momentum translation, Gaussian tail, Airy moments and fixed-width limit, LEP radii and pressure coefficients. |
 | §3.4, Theorem 1 | The supremum formula and an independent finite linear program agree on repeated and nearby records at five sensitivity limits. |
@@ -35,7 +37,7 @@ Compare the output with `verification_output.txt`, `constitutive_output.txt` and
 | Appendix A.6, replication | Compare Hotelling radii under two covariance conventions and enumerate known-variance designs up to the first count giving 90% power for each procedure. |
 | Appendix C | Compute the equilibrium caps by minimizing area at fixed volumes. Integrate the isolated strain response and compare it with the second variation. Check the projected mass, the size and slope identities, and separate external scale comparisons. |
 
-The paper retains the equation numbers of Version 4.2. Table 1 now lists the notation and Table 6 collects the fixed-gain thresholds and pass probabilities. The source passages, microscopic assumptions, pressure scales, physical interpretation, Airy sequence and binding examples are Tables 2–5, 7 and 8 respectively.
+Table 1 lists the notation and Table 6 collects the fixed-gain thresholds and pass probabilities. The source passages, microscopic assumptions, pressure scales, physical interpretation, Airy sequence and binding examples are Tables 2–5, 7 and 8 respectively. Table 9 reports the predictions for equal wall costs.
 
 ### Reading the two-domain calculation
 
@@ -53,8 +55,8 @@ For the second design in Appendix A.4 the shared and transverse standard errors 
 
 For the equal-precision design, the observed example (5, 0.2) first passes at 15 replicates when the sample covariance of the mean stays at 0.01 times the identity. It first passes at 11 when the covariance of individual replicate vectors stays at that value. Prospective power uses a different, known per-coordinate standard deviation of 0.4 per replicate. At (5, 0.7), the separate tests reach 90% power at 16 replicates and the joint ball at 52. These are design examples with no measured signal or gain vector.
 
-The baseline files `verify.py` and `verification_output.txt` are identical to the files in [commit 0f9fcbe59afb](https://github.com/hyrucanji77/TCGS-SEQUENTION-protocol/tree/0f9fcbe59afbe63634e466fe6d19607fb025bf0e/papers/unruh_radiation_and_inertia). The oscillator comment in that immutable script refers to the former Eq. (70), now Eq. (84). The file `equation_numbers.csv` maps all 101 numbered formulas from Version 3 to Version 4.3 in manuscript order. Equation numbers quoted from external papers retain the numbering of their sources.
+The baseline files `verify.py` and `verification_output.txt` are identical to the files in [commit 0f9fcbe59afb](https://github.com/hyrucanji77/TCGS-SEQUENTION-protocol/tree/0f9fcbe59afbe63634e466fe6d19607fb025bf0e/papers/unruh_radiation_and_inertia). The oscillator comment in that immutable script refers to the former Eq. (70), now Eq. (84). The [equation numbering guide](equation_numbers.csv) covers Eqs. (1)–(101). Appendix C contains Eqs. (102)–(116). For Table 9, the output label a/R denotes the ratio of the bound cap radius to the isolated radius. The output labels x and x_min denote the dimensionless cap offset.
 
-The files `verify_constitutive.py` and `constitutive_output.txt` accompany Version 4.3 and are outside the scope of that historical Git commit. The article gives the SHA-256 digest of this numerical archive. These tests check mathematical examples and numerical implementations. A measured inertial response would require experimental data and an independent calibration.
+Page 54 identifies the [constitutive calculations](https://github.com/hyrucanji77/Unruh_Radiation_and_Inertia/tree/db7721e66ba29109c6a544dc936c3ed60e29e233) and the [domain calculations](https://github.com/hyrucanji77/Unruh_Radiation_and_Inertia/tree/cfe80b145810553dff9ea38d04ef607053a12edc). These tests check mathematical examples and numerical implementations. A measured inertial response would require experimental data and an independent calibration.
 
 © 2026 Henry Arellano-Peña. The verification code and this guide are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

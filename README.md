@@ -5,23 +5,27 @@ Henry Arellano-Peña · Version 4.5.2 · 29 December 2026
 *Momentum uncertainty, horizon distance and the Planck mass*  
 *A TCGS–SEQUENTION analysis*
 
-[Read Version 4.5.2](Unruh_Radiation_and_Inertia_v4_5_2.pdf) · [Version 4.4 numerical supplement](Unruh_Radiation_and_Inertia_v4_4_Numerics.zip) · [Reproduction guide](NUMERICS.md)
-
-Earlier releases include [Version 4.5](Unruh_Radiation_and_Inertia_v4_5.pdf) · [Version 4.4](Unruh_Radiation_and_Inertia_v4_4.pdf) · [Version 4.3.1](Unruh_Radiation_and_Inertia_v4_3_1.pdf) · [Version 4.3 numerical supplement](Unruh_Radiation_and_Inertia_v4_3_Numerics.zip) · [Version 4.2 archive](Unruh_Radiation_and_Inertia_v4_2_Numerics.zip)
+[Read the paper](Unruh_Radiation_and_Inertia_v4_5_2.pdf) · [Numerical supplement](Unruh_Radiation_and_Inertia_v4_4_Numerics.zip) · [Reproduction guide](NUMERICS.md) · [Supporting papers](#supporting-articles)
 
 Which information about an accelerated system is sufficient to predict its mass and its mechanical response? This paper examines the proposed conversion of momentum uncertainty into a directed impulse. It derives a sharp localization bound, tests whether the same inputs can distinguish two binding states, and specifies how to test a common mechanical response across carriers.
 
-**Version 4.5.2 PDF SHA-256**
+## Reproduce Version 4.5.2
 
-`383dcb7d5a1ade162a91c885507803a5966795b538ec018b63c46a39faa8d3a8`
+The paper identifies the [numerical archive](Unruh_Radiation_and_Inertia_v4_4_Numerics.zip) on page 54. Its original filename contains `v4_4` because Version 4.5.2 uses the same three programs and reference outputs. The archive retains the exact bytes cited in the paper.
 
-## What changed in Version 4.5.2
+| Program | Reference output | Main checks |
+|---|---|---|
+| [verify.py](verify.py) | [verification_output.txt](verification_output.txt) | Acceleration and pressure scales, impulse, localization and frequency response |
+| [verify_constitutive.py](verify_constitutive.py) | [constitutive_output.txt](constitutive_output.txt) | Mass, response, binding and statistical decision tests |
+| [verify_domains.py](verify_domains.py) | [domains_output.txt](domains_output.txt) | Interface geometry, strain and the two-domain prediction in Appendix C |
+
+See [Reproduce the calculations](#reproduce-the-calculations) for the commands and [File integrity](#file-integrity) for the checksums.
+
+## Operational time and force
 
 Section 3.3 (p. 7) distinguishes an invariant clock reading from the local Lorentzian sign and the agreement of different clocks on a common metric. The Rindler metric supplies proper time for the detector calculation. A separate physical argument is needed to identify the interval between momentum transfers. Reference [46] links to [the clock study](References/TCGS_Operational_Clock_Sign_v4_3.pdf), particularly Proposition 1 and Sections 7.1 and 12.3.
 
 The introduction connects Appendix C to the binding test in Eq. (76). Section 13.2 explains what a calculation of a signed force must establish beyond the [detector energy balance](https://doi.org/10.1103/xgv5-9ykl) in reference [45].
-
-All three Python programs and their reference outputs are unchanged. The [Version 4.4 numerical supplement](Unruh_Radiation_and_Inertia_v4_4_Numerics.zip) reproduces the calculations in Version 4.5.2.
 
 ## Does a causal horizon force a field node?
 
@@ -37,38 +41,9 @@ Equations (114) and (115) give a second test from the mass–radius slope or two
 
 At fixed projection an admissible rotation of the pair preserves its energy. For an axis tilted through ϑ from the registered section, the projected cap centers are separated by τ R_b cos ϑ. At a right angle the column profiles coincide. The preparation must specify an axis to predict a side-by-side arrangement. The minimum width of a resolved projected pair remains 2 R_b regardless of tilt. See Appendix C.6 and C.8, pp. 50 and 52.
 
-The Version 4.4 numerical archive applies unchanged. In its code and output, `a/R` corresponds to R_b/R in Table 9, and the dimensionless cap offsets `x` and `x_min` correspond to χ. The Shadow position in Eq. (102) retains the symbol x.
+In the domain calculation and its output, `a/R` corresponds to R_b/R in Table 9, and the dimensionless cap offsets `x` and `x_min` correspond to χ. The Shadow position in Eq. (102) retains the symbol x.
 
 The [pinned calculation files](https://github.com/hyrucanji77/Unruh_Radiation_and_Inertia/tree/cfe80b145810553dff9ea38d04ef607053a12edc) include [verify_domains.py](verify_domains.py), [its reference output](domains_output.txt) and [the cited geometry manuscript](References/Geometry_Companion_V10_16.pdf). The script minimizes the cap cost, integrates the surfaces, checks strain curvature by independent methods and compares the three- and four-dimensional results in Table 9. The final block reports external comparisons separately.
-
-## Previous editions
-
-[Version 4.5](Unruh_Radiation_and_Inertia_v4_5.pdf) introduced the horizon analysis in Section 7.5 and the orientation test in Appendix C. Its SHA-256 is `f5d81d11a557b8eebde1906c2b16519c5b6f69e5c9be630788a73fe783a4998d`.
-
-[Version 4.4](Unruh_Radiation_and_Inertia_v4_4.pdf) introduced the two-domain model. Its SHA-256 is `70d6e84e55b3172b6790afc09db6ac3636409eb3e2228e60bba0ac5316f50c98`.
-
-Version 4.3.1 clarifies the coefficient in Section 2.2 and the separate system boundaries in Section 10.2. It uses the Version 4.3 numerical supplement without changes. The [previous paper](Unruh_Radiation_and_Inertia_v4_3.pdf) remains available.
-
-**Version 4.3.1 PDF SHA-256**
-
-`0129c543dcede674c177216da8ffc9f5335bf832a0fd27a58b8b2fbc62d5152c`
-
-## Numerical releases
-
-The repository root contains the three programs and their reference outputs for Versions 4.4, 4.5, 4.5.1 and 4.5.2. For an earlier version, extract its archive to a separate directory and run the instructions in that archive.
-
-| Version | Supplement | SHA-256 |
-|---|---|---|
-| 4.4, 4.5, 4.5.1 and 4.5.2 | [Numerical ZIP](Unruh_Radiation_and_Inertia_v4_4_Numerics.zip) | `db8b276eb0045d49aa7307145d90b1b4cb28cecaf406e791fdac282911dc7424` |
-| 4.3 | [Numerical ZIP](Unruh_Radiation_and_Inertia_v4_3_Numerics.zip) | `7f15915b4c069cb88d942855b7766923d43af92760cc7f153968f73b5f5e478c` |
-| 4.2 | [Numerical ZIP](Unruh_Radiation_and_Inertia_v4_2_Numerics.zip) | `3c33657641d90fe7f1e2e1caabaffa644b201c9b9c20bf8b7b565811e2b90e15` |
-| [4.1 article](Unruh_Radiation_and_Inertia_v4_1.pdf) | [Version 4 numerical ZIP](Unruh_Radiation_and_Inertia_v4_Numerics.zip) | `68df200bbd962870fc1c8c473a4375056ca2386b97860a816ad17224dd07f454` |
-
-Version 4.1 used the Version 4 supplement unchanged. The [archived 4.1 repository](https://github.com/hyrucanji77/Unruh_Radiation_and_Inertia/tree/560493f01691599e9e5b934c2186e9da36efb1f5) retains the files exactly as cited in that edition.
-
-The [baseline calculation archive](https://github.com/hyrucanji77/TCGS-SEQUENTION-protocol/tree/0f9fcbe59afbe63634e466fe6d19607fb025bf0e/papers/unruh_radiation_and_inertia) contains the unchanged baseline files `verify.py` and `verification_output.txt`. The additional calculations for Version 4.3 are in [verify_constitutive.py](verify_constitutive.py) and [constitutive_output.txt](constitutive_output.txt) in this repository. The [source record](#source-record) links directly to the relevant passages in Mike McCulloch’s video.
-
-Version 4.3.1 preserves the 101 equation numbers. Table 1 is a notation guide. Table 6 reports the fixed-gain decision probabilities. The Airy and binding examples are Tables 7 and 8. The [Version 4.3 numerical commit](https://github.com/hyrucanji77/Unruh_Radiation_and_Inertia/tree/db7721e66ba29109c6a544dc936c3ed60e29e233) contains both supplements and the exact scripts used for the article.
 
 ## Constitutive analysis
 
@@ -78,7 +53,7 @@ Appendix A includes the simultaneous decision for uncertain gains, separate test
 
 ## Equation references
 
-All 116 numbered equations use consecutive numbers in manuscript order. [equation_numbers.csv](equation_numbers.csv) gives the corresponding Version 3 and Version 4.3 numbers, including the formerly lettered equations. Citations to other papers follow their own numbering.
+Version 4.5.2 contains 116 numbered equations. The [numbering guide](equation_numbers.csv) maps older equation labels in the verification code to the first 101 equations. For example, the oscillator comment in `verify.py` refers to Eq. (70), now Eq. (84). Appendix C adds Eqs. (102)–(116).
 
 | Result | Version 4.5.2 |
 |---|---|
@@ -113,7 +88,7 @@ The comparison of pressure coefficients in Section 9.1 follows the [Giné and Mc
 
 ## Reproduce the calculations
 
-[NUMERICS.md](NUMERICS.md) describes the checks and the independent linear program for the minimax error. It also explains how to verify the confidence ellipsoid example in Appendix A. All six code and output files in the companion numerical archive are included directly in this project. The [numerical ZIP](Unruh_Radiation_and_Inertia_v4_4_Numerics.zip) contains the same files with a standalone guide. Its SHA-256 is `db8b276eb0045d49aa7307145d90b1b4cb28cecaf406e791fdac282911dc7424`. The pinned script uses the original equation numbers in its comments. Its reference to Eq. (70) corresponds to Eq. (84) here.
+The [reproduction guide](NUMERICS.md) describes the tests and their numerical tolerances. The [baseline files](https://github.com/hyrucanji77/TCGS-SEQUENTION-protocol/tree/0f9fcbe59afbe63634e466fe6d19607fb025bf0e/papers/unruh_radiation_and_inertia), [constitutive calculations](https://github.com/hyrucanji77/Unruh_Radiation_and_Inertia/tree/db7721e66ba29109c6a544dc936c3ed60e29e233) and [domain calculations](https://github.com/hyrucanji77/Unruh_Radiation_and_Inertia/tree/cfe80b145810553dff9ea38d04ef607053a12edc) remain available at the commits cited on page 54.
 
 Run the following commands in this directory with Python 3. The reference run used Python 3.12.16, NumPy 2.3.5 and SciPy 1.17.0.
 
@@ -132,10 +107,12 @@ python verify_domains.py
 
 ## File integrity
 
-Run `sha256sum -c SHA256SUMS` to verify the six numerical files or `sha256sum -c RELEASE_SHA256SUMS` to verify all release files listed in the repository manifest. The SHA-256 digests below refer to the numerical files. The first two also match the pinned repository files.
+Run `sha256sum -c RELEASE_SHA256SUMS` from the repository root to verify all files except the manifest itself. Run `sha256sum -c SHA256SUMS` to check just the three programs and three reference outputs.
 
 | File | SHA-256 |
 |---|---|
+| [Paper](Unruh_Radiation_and_Inertia_v4_5_2.pdf) | `383dcb7d5a1ade162a91c885507803a5966795b538ec018b63c46a39faa8d3a8` |
+| [Numerical supplement](Unruh_Radiation_and_Inertia_v4_4_Numerics.zip) | `db8b276eb0045d49aa7307145d90b1b4cb28cecaf406e791fdac282911dc7424` |
 | `verify.py` | `3e11085674d149bcbea2df53788a96ea45bd47ba25bc534cab12e85d2317c0b4` |
 | `verification_output.txt` | `3b2ac05e62dfaa5b47aa50fc27741f66d0a37ada8f2c5867390f231081864cba` |
 | `verify_constitutive.py` | `7424dfee68e3203a7ea384a5f20a8b7b7399b2a6a54a4cb11cf70a9c3d59e1bf` |
