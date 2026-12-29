@@ -1,0 +1,45 @@
+Planar transition cost / Gamma = 1.000000000000
+Dimension 4, R = 1, unit interface coefficient
+  cap optimizer x = 0.500000, p = 0.873415002450, a/R = 1.034415067984
+  outer cap = 17.576795706, shared = 3.011376236, total = 38.164967648
+  finite-work fourth/second derivative ratio = 0.8500003
+  curvature from finite work = 0.833333333, normal integral = 0.8333333333
+  release = 1.313449956230, initial wall fraction = 0.033270076055
+  release/K = 0.079848182532, release at 2R / release at R = 8.000000
+Dimension 3, R = 1, unit interface coefficient
+  cap optimizer x = 0.500000, p = 0.843750000000, a/R = 1.058267367979
+  outer cap = 10.555089905, shared = 2.638772476, total = 23.748952287
+  curvature from finite work = 1.066666667, normal integral = 1.0666666667
+  release = 1.383788942001, initial wall fraction = 0.055059212579
+  release/K = 0.103236023585, release at 2R / release at R = 4.000000
+
+Dimension 4, weighted contacts
+tau      x_min      a/R          release/K      wall fraction
+0.00    0.000000  1.189207115  0.381848603391  0.159103585
+0.25    0.125000  1.133735070  0.283103325035  0.117959719
+0.50    0.250000  1.091074848  0.200334226336  0.083472594
+1.00    0.500000  1.034415068  0.079848182532  0.033270076
+1.50    0.750000  1.006631165  0.015809956906  0.006587482
+1.75    0.875000  1.001242415  0.002978096437  0.001240874
+2.00    1.000000  1.000000000  0.000000000000  0.000000000
+
+Dimension 3, weighted contacts
+tau      x_min      a/R          release/K      wall fraction
+0.00    0.000000  1.259921050  0.386811513780  0.206299474
+0.25    0.125000  1.190103022  0.299506143788  0.159736610
+0.50    0.250000  1.135186730  0.223289359672  0.119087658
+1.00    0.500000  1.058267368  0.103236023585  0.055059213
+1.50    0.750000  1.014747431  0.027249571147  0.014533105
+1.75    0.875000  1.003771764  0.007045483859  0.003757591
+2.00    1.000000  1.000000000  0.000000000000  0.000000000
+
+Projected bulk and wall at R=1: 4.9348022005, 19.7392088022
+l=2 second variation: 0.833333333333
+All geometric checks passed without binding or mass data.
+
+Independent comparisons only
+Equal-wall release per kg of the combined initial mass: 2.990165e+15 J
+Two deuterons minus alpha: 23.8464782 MeV
+Fraction: 0.006356982730, required equal-wall slope: 3.808927917
+Fused silica elastic scale 4G/(rho c^2): 6.349334e-10
+Ratio of domain prediction at slope 3 to elastic scale: 1.312474e+09

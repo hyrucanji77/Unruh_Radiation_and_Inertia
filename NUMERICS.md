@@ -1,10 +1,10 @@
 # Does Unruh Radiation Generate Inertia?
 
-## Numerical supplement for Version 4.3
+## Numerical supplement for Version 4.4
 
 Henry Arellano-Peña · 29 December 2026
 
-This archive contains the two verification programs and their reference outputs. They use constructed comparisons and published constants. All calculations run locally after installation. The reference environment used Python 3.12.16, NumPy 2.3.5 and SciPy 1.17.0.
+This archive contains the three verification programs and their reference outputs. They use constructed comparisons and published constants. All calculations run locally after installation. The reference environment used Python 3.12.16, NumPy 2.3.5 and SciPy 1.17.0.
 
 ## Reproduction
 
@@ -14,13 +14,14 @@ From this directory, run the following commands in a Python environment with ass
 python -m pip install -r requirements.txt
 python verify.py
 python verify_constitutive.py
+python verify_domains.py
 ```
 
-Compare the output with `verification_output.txt` and `constitutive_output.txt` respectively. Last-place differences can arise from the numerical libraries. Each script also checks its results against explicit tolerances. The SHA-256 manifest identifies both scripts and both reference outputs. On systems with GNU Coreutils, run `sha256sum -c SHA256SUMS` to check the distributed bytes before executing the scripts.
+Compare the output with `verification_output.txt`, `constitutive_output.txt` and `domains_output.txt` respectively. Last-place differences can arise from the numerical libraries. Each script also checks its results against explicit tolerances. The SHA-256 manifest identifies all three scripts and their reference outputs. On systems with GNU Coreutils, run `sha256sum -c SHA256SUMS` to check the distributed bytes before executing the scripts.
 
 ## Scope of verification
 
-| Passage in Version 4.3 | Calculation |
+| Passage in Version 4.4 | Calculation |
 |---|---|
 | §§2, 4–9 and Appendix B.1–B.2 | Baseline script. Physical scales, momentum translation, Gaussian tail, Airy moments and fixed-width limit, LEP radii and pressure coefficients. |
 | §3.4, Theorem 1 | The supremum formula and an independent finite linear program agree on repeated and nearby records at five sensitivity limits. |
@@ -32,8 +33,15 @@ Compare the output with `verification_output.txt` and `constitutive_output.txt` 
 | Appendix A.3–A.4, unequal precision | Evaluate the projected ellipsoid radii and verify the two extremizers on the same Mahalanobis boundary. |
 | Appendix A.5, fixed gains | Evaluate both decision thresholds and the exact probabilities of a positive decision at three null points and one alternative using noncentral chi-square distributions. |
 | Appendix A.6, replication | Compare Hotelling radii under two covariance conventions and enumerate known-variance designs up to the first count giving 90% power for each procedure. |
+| Appendix C | Compute the equilibrium caps by minimizing area at fixed volumes. Integrate the isolated strain response and compare it with the second variation. Check the projected mass, the size and slope identities, and separate external scale comparisons. |
 
 The paper retains the equation numbers of Version 4.2. Table 1 now lists the notation and Table 6 collects the fixed-gain thresholds and pass probabilities. The source passages, microscopic assumptions, pressure scales, physical interpretation, Airy sequence and binding examples are Tables 2–5, 7 and 8 respectively.
+
+### Reading the two-domain calculation
+
+The prediction uses the prescribed geometry and an isolated work measurement. No observed release or constituent mass enters the calculation of the dimensionless release ratio. The code integrates the cap volumes and areas independently, minimizes the cost over the contact offset, and checks the analytical result in three and four dimensions. Seven weights include the two degenerate endpoints. The finite differences also check the prescribed strain path at fourth order. Floating-point minimizers and fourth derivatives need only agree within the tolerances in the script.
+
+The last block uses 2022 CODATA rest energies and the Corning HPFS data sheet cited in the paper for comparisons. It runs after the predictions. These numbers do not calibrate the rule. No numerical test establishes that a physical sample realizes the modeled domains.
 
 ### Reading the examples
 
