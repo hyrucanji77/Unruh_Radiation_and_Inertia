@@ -1,31 +1,41 @@
 # Does Unruh Radiation Generate Inertia?
 
-Henry Arellano-Peña · Version 4.4 · 29 December 2026
+Henry Arellano-Peña · Version 4.5 (final) · 29 December 2026
 
 *Momentum uncertainty, horizon distance and the Planck mass*  
 *A TCGS–SEQUENTION analysis*
 
-[Read the Version 4.4 paper](Unruh_Radiation_and_Inertia_v4_4.pdf) · [Version 4.4 numerical supplement](Unruh_Radiation_and_Inertia_v4_4_Numerics.zip) · [Reproduction guide](NUMERICS.md)
+[Read the Version 4.5 paper](Unruh_Radiation_and_Inertia_v4_5.pdf) · [Version 4.4 numerical supplement](Unruh_Radiation_and_Inertia_v4_4_Numerics.zip) · [Reproduction guide](NUMERICS.md)
 
-Earlier releases include [Version 4.3.1](Unruh_Radiation_and_Inertia_v4_3_1.pdf) · [Version 4.3 numerical supplement](Unruh_Radiation_and_Inertia_v4_3_Numerics.zip) · [Version 4.2 archive](Unruh_Radiation_and_Inertia_v4_2_Numerics.zip)
+Earlier releases include [Version 4.4](Unruh_Radiation_and_Inertia_v4_4.pdf) · [Version 4.3.1](Unruh_Radiation_and_Inertia_v4_3_1.pdf) · [Version 4.3 numerical supplement](Unruh_Radiation_and_Inertia_v4_3_Numerics.zip) · [Version 4.2 archive](Unruh_Radiation_and_Inertia_v4_2_Numerics.zip)
 
 Which information about an accelerated system is sufficient to predict its mass and its mechanical response? This paper examines the proposed conversion of momentum uncertainty into a directed impulse. It derives a sharp localization bound, tests whether the same inputs can distinguish two binding states, and specifies how to test a common mechanical response across carriers.
 
-**Version 4.4 PDF SHA-256**
+**Version 4.5 PDF SHA-256**
 
-`70d6e84e55b3172b6790afc09db6ac3636409eb3e2228e60bba0ac5316f50c98`
+`f5d81d11a557b8eebde1906c2b16519c5b6f69e5c9be630788a73fe783a4998d`
+
+## Does a causal horizon force a field node?
+
+Section 7.5 (pp. 20–21) compares McCulloch’s [June 2015 post](https://physicsfromtheedge.blogspot.com/2015/06/what-you-can-see-is-what-you-get.html), his [clarification](https://physicsfromtheedge.blogspot.com/2015/06/what-you-can-see-is-what-you-get.html?showComment=1433676377103) and the [2014 cosmological argument](https://doi.org/10.3390/galaxies2010081) with the criteria of [Observer-relative horizons and constitutive accessibility](References/Observer_Relative_Horizons_v3_3_1.pdf) in Sections 3.3–3.5 and 4.2–4.3. The wave and vacuum calculations are analytical. They separate a bound on reception from the extra physics needed for a field node, a spectral filter or an inertial force. Section 9.4 checks the cosmic length identification.
 
 ## The two-domain prediction
 
-Appendix C of the article (pp. 43–51) applies one candidate scale rule to a pair of equal domains and to each isolated body. Equation (102) pulls back a fiber-integrated source field. Equation (103) minimizes the interface cost over preparations admitted by the same fixed source. The geometry and the registration are explicit hypotheses.
+Appendix C of the article (pp. 45–53) applies one candidate scale rule to a pair of equal domains and to each isolated body. Equation (102) pulls back a fiber-integrated source field. Equation (103) minimizes the interface cost over preparations admitted by the same fixed source. The geometry and the registration are explicit hypotheses.
 
 For an independently specified ratio of mutual to exterior wall costs, Eq. (111) predicts the release from the reversible strain curvature K of one isolated body. At equal cost the prediction is E_b/K = 0.07984818253. The prediction uses neither a measured binding energy nor a constituent mass. Measuring the bound shape instead gives a consistency test. Equation (113) gives an upper bound when the isolated ball is realized and the source restricts the other minima.
 
 Equations (114) and (115) give a second test from the mass–radius slope or two isolated masses. At constant mean density, equal wall costs would imply a release of 3.327% of the starting rest energy. Equation (116) excludes a resolved homogeneous body as one spherical domain under this registration. The nuclear and elastic comparisons are benchmarks. Identifying a physical pair that satisfies all hypotheses remains open.
 
+At fixed projection an admissible rotation of the pair preserves its energy. For an axis tilted through ϑ from the registered section, the projected cap centers are separated by τ R_b cos ϑ. At a right angle the column profiles coincide. The preparation must specify an axis to predict a side-by-side arrangement. The minimum width of a resolved projected pair remains 2 R_b regardless of tilt. See Appendix C.6 and C.8, pp. 50 and 52.
+
+The Version 4.4 numerical archive applies unchanged. In its code and output, `a/R` corresponds to R_b/R in Table 9, and the dimensionless cap offsets `x` and `x_min` correspond to χ. The Shadow position in Eq. (102) retains the symbol x.
+
 The [pinned calculation files](https://github.com/hyrucanji77/Unruh_Radiation_and_Inertia/tree/cfe80b145810553dff9ea38d04ef607053a12edc) include [verify_domains.py](verify_domains.py), [its reference output](domains_output.txt) and [the cited geometry manuscript](References/Geometry_Companion_V10_16.pdf). The script minimizes the cap cost, integrates the surfaces, checks strain curvature by independent methods and compares the three- and four-dimensional results in Table 9. The final block reports external comparisons separately.
 
-## Previous edition
+## Previous editions
+
+[Version 4.4](Unruh_Radiation_and_Inertia_v4_4.pdf) introduced the two-domain model. Its SHA-256 is `70d6e84e55b3172b6790afc09db6ac3636409eb3e2228e60bba0ac5316f50c98`.
 
 Version 4.3.1 clarifies the coefficient in Section 2.2 and the separate system boundaries in Section 10.2. It uses the Version 4.3 numerical supplement without changes. The [previous paper](Unruh_Radiation_and_Inertia_v4_3.pdf) remains available.
 
@@ -35,11 +45,11 @@ Version 4.3.1 clarifies the coefficient in Section 2.2 and the separate system b
 
 ## Numerical releases
 
-The repository root contains the three programs and their reference outputs for Version 4.4. For an earlier version, extract its archive to a separate directory and run the instructions in that archive.
+The repository root contains the three programs and their reference outputs for Versions 4.4 and 4.5. For an earlier version, extract its archive to a separate directory and run the instructions in that archive.
 
 | Version | Supplement | SHA-256 |
 |---|---|---|
-| 4.4 | [Numerical ZIP](Unruh_Radiation_and_Inertia_v4_4_Numerics.zip) | `db8b276eb0045d49aa7307145d90b1b4cb28cecaf406e791fdac282911dc7424` |
+| 4.4 and 4.5 | [Numerical ZIP](Unruh_Radiation_and_Inertia_v4_4_Numerics.zip) | `db8b276eb0045d49aa7307145d90b1b4cb28cecaf406e791fdac282911dc7424` |
 | 4.3 | [Numerical ZIP](Unruh_Radiation_and_Inertia_v4_3_Numerics.zip) | `7f15915b4c069cb88d942855b7766923d43af92760cc7f153968f73b5f5e478c` |
 | 4.2 | [Numerical ZIP](Unruh_Radiation_and_Inertia_v4_2_Numerics.zip) | `3c33657641d90fe7f1e2e1caabaffa644b201c9b9c20bf8b7b565811e2b90e15` |
 | [4.1 article](Unruh_Radiation_and_Inertia_v4_1.pdf) | [Version 4 numerical ZIP](Unruh_Radiation_and_Inertia_v4_Numerics.zip) | `68df200bbd962870fc1c8c473a4375056ca2386b97860a816ad17224dd07f454` |
@@ -60,7 +70,7 @@ Appendix A includes the simultaneous decision for uncertain gains, separate test
 
 All 116 numbered equations use consecutive numbers in manuscript order. [equation_numbers.csv](equation_numbers.csv) gives the corresponding Version 3 and Version 4.3 numbers, including the formerly lettered equations. Citations to other papers follow their own numbering.
 
-| Result | Version 4.4 |
+| Result | Version 4.5 |
 |---|---|
 | Theorem 1, sufficiency of a record and sharp worst-case error | (14)–(16) |
 | Constitutive scale and mass ratios | (34)–(35) |
@@ -125,7 +135,7 @@ Run `sha256sum -c SHA256SUMS` to verify the six numerical files or `sha256sum -c
 
 ## Supporting articles
 
-The eight supporting papers in [References](References/) retain their own licenses. The bibliography in the article links the remaining scholarly sources and records.
+The nine supporting papers in [References](References/) retain their own licenses. The bibliography in the article links the remaining scholarly sources and records.
 
 | Reference | File | Version or date |
 |---|---|---|
@@ -137,6 +147,7 @@ The eight supporting papers in [References](References/) retain their own licens
 | [15] | [Planck_Scale_Dimensional_Reduction.pdf](References/Planck_Scale_Dimensional_Reduction.pdf) | 2 September 2026 |
 | [26] | [Singular_Set_Mediated_Readability.pdf](References/Singular_Set_Mediated_Readability.pdf) | 24 July 2026 |
 | [35] | [Geometry_Companion_V10_16.pdf](References/Geometry_Companion_V10_16.pdf) | Version 10.16, 11 December 2026 |
+| [44] | [Observer_Relative_Horizons_v3_3_1.pdf](References/Observer_Relative_Horizons_v3_3_1.pdf) | Version 3.3.1, 18 December 2026 |
 
 ## Public access to the cited editions
 
@@ -151,7 +162,7 @@ The dates below refer to the manuscripts. A catalogue or landing page may carry 
 
 ## Suggested citation
 
-Arellano-Peña, H. (2026). *Does Unruh Radiation Generate Inertia? Momentum uncertainty, horizon distance and the Planck mass. A TCGS–SEQUENTION analysis*. [Version 4.4](Unruh_Radiation_and_Inertia_v4_4.pdf). [Verification programs and reference outputs](Unruh_Radiation_and_Inertia_v4_4_Numerics.zip).
+Arellano-Peña, H. (2026). *Does Unruh Radiation Generate Inertia? Momentum uncertainty, horizon distance and the Planck mass. A TCGS–SEQUENTION analysis*. [Version 4.5](Unruh_Radiation_and_Inertia_v4_5.pdf). [Verification programs and reference outputs](Unruh_Radiation_and_Inertia_v4_4_Numerics.zip).
 
 ## Attribution
 
