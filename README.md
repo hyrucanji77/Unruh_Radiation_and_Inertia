@@ -1,19 +1,27 @@
 # Does Unruh Radiation Generate Inertia?
 
-Henry Arellano-Peña · Version 4.5 (final) · 29 December 2026
+Henry Arellano-Peña · Version 4.5.2 · 29 December 2026
 
 *Momentum uncertainty, horizon distance and the Planck mass*  
 *A TCGS–SEQUENTION analysis*
 
-[Read the Version 4.5 paper](Unruh_Radiation_and_Inertia_v4_5.pdf) · [Version 4.4 numerical supplement](Unruh_Radiation_and_Inertia_v4_4_Numerics.zip) · [Reproduction guide](NUMERICS.md)
+[Read Version 4.5.2](Unruh_Radiation_and_Inertia_v4_5_2.pdf) · [Version 4.4 numerical supplement](Unruh_Radiation_and_Inertia_v4_4_Numerics.zip) · [Reproduction guide](NUMERICS.md)
 
-Earlier releases include [Version 4.4](Unruh_Radiation_and_Inertia_v4_4.pdf) · [Version 4.3.1](Unruh_Radiation_and_Inertia_v4_3_1.pdf) · [Version 4.3 numerical supplement](Unruh_Radiation_and_Inertia_v4_3_Numerics.zip) · [Version 4.2 archive](Unruh_Radiation_and_Inertia_v4_2_Numerics.zip)
+Earlier releases include [Version 4.5](Unruh_Radiation_and_Inertia_v4_5.pdf) · [Version 4.4](Unruh_Radiation_and_Inertia_v4_4.pdf) · [Version 4.3.1](Unruh_Radiation_and_Inertia_v4_3_1.pdf) · [Version 4.3 numerical supplement](Unruh_Radiation_and_Inertia_v4_3_Numerics.zip) · [Version 4.2 archive](Unruh_Radiation_and_Inertia_v4_2_Numerics.zip)
 
 Which information about an accelerated system is sufficient to predict its mass and its mechanical response? This paper examines the proposed conversion of momentum uncertainty into a directed impulse. It derives a sharp localization bound, tests whether the same inputs can distinguish two binding states, and specifies how to test a common mechanical response across carriers.
 
-**Version 4.5 PDF SHA-256**
+**Version 4.5.2 PDF SHA-256**
 
-`f5d81d11a557b8eebde1906c2b16519c5b6f69e5c9be630788a73fe783a4998d`
+`383dcb7d5a1ade162a91c885507803a5966795b538ec018b63c46a39faa8d3a8`
+
+## What changed in Version 4.5.2
+
+Section 3.3 (p. 7) distinguishes an invariant clock reading from the local Lorentzian sign and the agreement of different clocks on a common metric. The Rindler metric supplies proper time for the detector calculation. A separate physical argument is needed to identify the interval between momentum transfers. Reference [46] links to [the clock study](References/TCGS_Operational_Clock_Sign_v4_3.pdf), particularly Proposition 1 and Sections 7.1 and 12.3.
+
+The introduction connects Appendix C to the binding test in Eq. (76). Section 13.2 explains what a calculation of a signed force must establish beyond the [detector energy balance](https://doi.org/10.1103/xgv5-9ykl) in reference [45].
+
+All three Python programs and their reference outputs are unchanged. The [Version 4.4 numerical supplement](Unruh_Radiation_and_Inertia_v4_4_Numerics.zip) reproduces the calculations in Version 4.5.2.
 
 ## Does a causal horizon force a field node?
 
@@ -35,6 +43,8 @@ The [pinned calculation files](https://github.com/hyrucanji77/Unruh_Radiation_an
 
 ## Previous editions
 
+[Version 4.5](Unruh_Radiation_and_Inertia_v4_5.pdf) introduced the horizon analysis in Section 7.5 and the orientation test in Appendix C. Its SHA-256 is `f5d81d11a557b8eebde1906c2b16519c5b6f69e5c9be630788a73fe783a4998d`.
+
 [Version 4.4](Unruh_Radiation_and_Inertia_v4_4.pdf) introduced the two-domain model. Its SHA-256 is `70d6e84e55b3172b6790afc09db6ac3636409eb3e2228e60bba0ac5316f50c98`.
 
 Version 4.3.1 clarifies the coefficient in Section 2.2 and the separate system boundaries in Section 10.2. It uses the Version 4.3 numerical supplement without changes. The [previous paper](Unruh_Radiation_and_Inertia_v4_3.pdf) remains available.
@@ -45,11 +55,11 @@ Version 4.3.1 clarifies the coefficient in Section 2.2 and the separate system b
 
 ## Numerical releases
 
-The repository root contains the three programs and their reference outputs for Versions 4.4 and 4.5. For an earlier version, extract its archive to a separate directory and run the instructions in that archive.
+The repository root contains the three programs and their reference outputs for Versions 4.4, 4.5, 4.5.1 and 4.5.2. For an earlier version, extract its archive to a separate directory and run the instructions in that archive.
 
 | Version | Supplement | SHA-256 |
 |---|---|---|
-| 4.4 and 4.5 | [Numerical ZIP](Unruh_Radiation_and_Inertia_v4_4_Numerics.zip) | `db8b276eb0045d49aa7307145d90b1b4cb28cecaf406e791fdac282911dc7424` |
+| 4.4, 4.5, 4.5.1 and 4.5.2 | [Numerical ZIP](Unruh_Radiation_and_Inertia_v4_4_Numerics.zip) | `db8b276eb0045d49aa7307145d90b1b4cb28cecaf406e791fdac282911dc7424` |
 | 4.3 | [Numerical ZIP](Unruh_Radiation_and_Inertia_v4_3_Numerics.zip) | `7f15915b4c069cb88d942855b7766923d43af92760cc7f153968f73b5f5e478c` |
 | 4.2 | [Numerical ZIP](Unruh_Radiation_and_Inertia_v4_2_Numerics.zip) | `3c33657641d90fe7f1e2e1caabaffa644b201c9b9c20bf8b7b565811e2b90e15` |
 | [4.1 article](Unruh_Radiation_and_Inertia_v4_1.pdf) | [Version 4 numerical ZIP](Unruh_Radiation_and_Inertia_v4_Numerics.zip) | `68df200bbd962870fc1c8c473a4375056ca2386b97860a816ad17224dd07f454` |
@@ -70,7 +80,7 @@ Appendix A includes the simultaneous decision for uncertain gains, separate test
 
 All 116 numbered equations use consecutive numbers in manuscript order. [equation_numbers.csv](equation_numbers.csv) gives the corresponding Version 3 and Version 4.3 numbers, including the formerly lettered equations. Citations to other papers follow their own numbering.
 
-| Result | Version 4.5 |
+| Result | Version 4.5.2 |
 |---|---|
 | Theorem 1, sufficiency of a record and sharp worst-case error | (14)–(16) |
 | Constitutive scale and mass ratios | (34)–(35) |
@@ -135,7 +145,7 @@ Run `sha256sum -c SHA256SUMS` to verify the six numerical files or `sha256sum -c
 
 ## Supporting articles
 
-The nine supporting papers in [References](References/) retain their own licenses. The bibliography in the article links the remaining scholarly sources and records.
+The ten supporting papers in [References](References/) retain their own licenses. The bibliography in the article links the remaining scholarly sources and records.
 
 | Reference | File | Version or date |
 |---|---|---|
@@ -148,6 +158,7 @@ The nine supporting papers in [References](References/) retain their own license
 | [26] | [Singular_Set_Mediated_Readability.pdf](References/Singular_Set_Mediated_Readability.pdf) | 24 July 2026 |
 | [35] | [Geometry_Companion_V10_16.pdf](References/Geometry_Companion_V10_16.pdf) | Version 10.16, 11 December 2026 |
 | [44] | [Observer_Relative_Horizons_v3_3_1.pdf](References/Observer_Relative_Horizons_v3_3_1.pdf) | Version 3.3.1, 18 December 2026 |
+| [46] | [TCGS_Operational_Clock_Sign_v4_3.pdf](References/TCGS_Operational_Clock_Sign_v4_3.pdf) | Version 4.3, 28 December 2026 |
 
 ## Public access to the cited editions
 
@@ -162,7 +173,7 @@ The dates below refer to the manuscripts. A catalogue or landing page may carry 
 
 ## Suggested citation
 
-Arellano-Peña, H. (2026). *Does Unruh Radiation Generate Inertia? Momentum uncertainty, horizon distance and the Planck mass. A TCGS–SEQUENTION analysis*. [Version 4.5](Unruh_Radiation_and_Inertia_v4_5.pdf). [Verification programs and reference outputs](Unruh_Radiation_and_Inertia_v4_4_Numerics.zip).
+Arellano-Peña, H. (2026). *Does Unruh Radiation Generate Inertia? Momentum uncertainty, horizon distance and the Planck mass. A TCGS–SEQUENTION analysis*. [Version 4.5.2](Unruh_Radiation_and_Inertia_v4_5_2.pdf). [Verification programs and reference outputs](Unruh_Radiation_and_Inertia_v4_4_Numerics.zip).
 
 ## Attribution
 
