@@ -1,13 +1,31 @@
 # Does Unruh Radiation Generate Inertia?
 
-Henry Arellano-Peña · Version 4.3.1 · 29 December 2026
+Henry Arellano-Peña · Version 4.4 · 29 December 2026
 
 *Momentum uncertainty, horizon distance and the Planck mass*  
 *A TCGS–SEQUENTION analysis*
 
-[Read the Version 4.3.1 paper](Unruh_Radiation_and_Inertia_v4_3_1.pdf) · [Version 4.3 numerical supplement](Unruh_Radiation_and_Inertia_v4_3_Numerics.zip) · [Reproduction guide](NUMERICS.md) · [Version 4.2 archive](Unruh_Radiation_and_Inertia_v4_2_Numerics.zip)
+[Read the Version 4.4 paper](Unruh_Radiation_and_Inertia_v4_4.pdf) · [Version 4.4 numerical supplement](Unruh_Radiation_and_Inertia_v4_4_Numerics.zip) · [Reproduction guide](NUMERICS.md)
+
+Earlier releases include [Version 4.3.1](Unruh_Radiation_and_Inertia_v4_3_1.pdf) · [Version 4.3 numerical supplement](Unruh_Radiation_and_Inertia_v4_3_Numerics.zip) · [Version 4.2 archive](Unruh_Radiation_and_Inertia_v4_2_Numerics.zip)
 
 Which information about an accelerated system is sufficient to predict its mass and its mechanical response? This paper examines the proposed conversion of momentum uncertainty into a directed impulse. It derives a sharp localization bound, tests whether the same inputs can distinguish two binding states, and specifies how to test a common mechanical response across carriers.
+
+**Version 4.4 PDF SHA-256**
+
+`70d6e84e55b3172b6790afc09db6ac3636409eb3e2228e60bba0ac5316f50c98`
+
+## The two-domain prediction
+
+Appendix C of the article (pp. 43–51) applies one candidate scale rule to a pair of equal domains and to each isolated body. Equation (102) pulls back a fiber-integrated source field. Equation (103) minimizes the interface cost over preparations admitted by the same fixed source. The geometry and the registration are explicit hypotheses.
+
+For an independently specified ratio of mutual to exterior wall costs, Eq. (111) predicts the release from the reversible strain curvature K of one isolated body. At equal cost the prediction is E_b/K = 0.07984818253. The prediction uses neither a measured binding energy nor a constituent mass. Measuring the bound shape instead gives a consistency test. Equation (113) gives an upper bound when the isolated ball is realized and the source restricts the other minima.
+
+Equations (114) and (115) give a second test from the mass–radius slope or two isolated masses. At constant mean density, equal wall costs would imply a release of 3.327% of the starting rest energy. Equation (116) excludes a resolved homogeneous body as one spherical domain under this registration. The nuclear and elastic comparisons are benchmarks. Identifying a physical pair that satisfies all hypotheses remains open.
+
+The [pinned calculation files](https://github.com/hyrucanji77/Unruh_Radiation_and_Inertia/tree/cfe80b145810553dff9ea38d04ef607053a12edc) include [verify_domains.py](verify_domains.py), [its reference output](domains_output.txt) and [the cited geometry manuscript](References/Geometry_Companion_V10_16.pdf). The script minimizes the cap cost, integrates the surfaces, checks strain curvature by independent methods and compares the three- and four-dimensional results in Table 9. The final block reports external comparisons separately.
+
+## Previous edition
 
 Version 4.3.1 clarifies the coefficient in Section 2.2 and the separate system boundaries in Section 10.2. It uses the Version 4.3 numerical supplement without changes. The [previous paper](Unruh_Radiation_and_Inertia_v4_3.pdf) remains available.
 
@@ -17,10 +35,11 @@ Version 4.3.1 clarifies the coefficient in Section 2.2 and the separate system b
 
 ## Numerical releases
 
-The repository root contains the two programs and both reference outputs used by Versions 4.3 and 4.3.1. For an earlier version, extract its archive to a separate directory and run the instructions in that archive.
+The repository root contains the three programs and their reference outputs for Version 4.4. For an earlier version, extract its archive to a separate directory and run the instructions in that archive.
 
 | Version | Supplement | SHA-256 |
 |---|---|---|
+| 4.4 | [Numerical ZIP](Unruh_Radiation_and_Inertia_v4_4_Numerics.zip) | `db8b276eb0045d49aa7307145d90b1b4cb28cecaf406e791fdac282911dc7424` |
 | 4.3 | [Numerical ZIP](Unruh_Radiation_and_Inertia_v4_3_Numerics.zip) | `7f15915b4c069cb88d942855b7766923d43af92760cc7f153968f73b5f5e478c` |
 | 4.2 | [Numerical ZIP](Unruh_Radiation_and_Inertia_v4_2_Numerics.zip) | `3c33657641d90fe7f1e2e1caabaffa644b201c9b9c20bf8b7b565811e2b90e15` |
 | [4.1 article](Unruh_Radiation_and_Inertia_v4_1.pdf) | [Version 4 numerical ZIP](Unruh_Radiation_and_Inertia_v4_Numerics.zip) | `68df200bbd962870fc1c8c473a4375056ca2386b97860a816ad17224dd07f454` |
@@ -29,19 +48,19 @@ Version 4.1 used the Version 4 supplement unchanged. The [archived 4.1 repositor
 
 The [baseline calculation archive](https://github.com/hyrucanji77/TCGS-SEQUENTION-protocol/tree/0f9fcbe59afbe63634e466fe6d19607fb025bf0e/papers/unruh_radiation_and_inertia) contains the unchanged baseline files `verify.py` and `verification_output.txt`. The additional calculations for Version 4.3 are in [verify_constitutive.py](verify_constitutive.py) and [constitutive_output.txt](constitutive_output.txt) in this repository. The [source record](#source-record) links directly to the relevant passages in Mike McCulloch’s video.
 
-Version 4.3.1 preserves the 101 equation numbers. Table 1 is a notation guide. Table 6 reports the fixed-gain decision probabilities. The Airy and binding examples are Tables 7 and 8. The [pinned numerical commit](https://github.com/hyrucanji77/Unruh_Radiation_and_Inertia/tree/db7721e66ba29109c6a544dc936c3ed60e29e233) contains both supplements and the exact scripts used for the article.
+Version 4.3.1 preserves the 101 equation numbers. Table 1 is a notation guide. Table 6 reports the fixed-gain decision probabilities. The Airy and binding examples are Tables 7 and 8. The [Version 4.3 numerical commit](https://github.com/hyrucanji77/Unruh_Radiation_and_Inertia/tree/db7721e66ba29109c6a544dc936c3ed60e29e233) contains both supplements and the exact scripts used for the article.
 
 ## Constitutive analysis
 
-Sections 3.4 and 5.1 specify what one mass rule can use across carriers. A change of drive that preserves the declared closed state must preserve the mass scale. A change in the subsystem boundary or its internal preparation may change the mass. Section 10.2 evaluates each isolated body within its own system boundary, using the same convention for both bodies and taking their mutual interaction energy to zero in the separated limit. Its numerical examples use constructed inputs and leave the physical scale rule open.
+Sections 3.4 and 5.1 specify what one mass rule can use across carriers. A change of drive that preserves the declared closed state must preserve the mass scale. A change in the subsystem boundary or its internal preparation may change the mass. Section 10.2 evaluates each isolated body within its own system boundary, using the same convention for both bodies and taking their mutual interaction energy to zero in the separated limit. The examples in Table 8 use constructed inputs. Appendix C gives a specific candidate for the restricted two-domain sector.
 
 Appendix A includes the simultaneous decision for uncertain gains, separate tests for fixed gains, unequal precision in orthogonal subspaces and power calculations. The extended verification program checks the unequal-precision thresholds by noncentral chi-square quantiles and independent Gaussian integration.
 
 ## Equation references
 
-All 101 numbered equations use consecutive numbers in manuscript order. [equation_numbers.csv](equation_numbers.csv) gives the corresponding Version 3 and Version 4.3 numbers, including the formerly lettered equations. Citations to other papers follow their own numbering.
+All 116 numbered equations use consecutive numbers in manuscript order. [equation_numbers.csv](equation_numbers.csv) gives the corresponding Version 3 and Version 4.3 numbers, including the formerly lettered equations. Citations to other papers follow their own numbering.
 
-| Result | Versions 4.3 and 4.3.1 |
+| Result | Version 4.4 |
 |---|---|
 | Theorem 1, sufficiency of a record and sharp worst-case error | (14)–(16) |
 | Constitutive scale and mass ratios | (34)–(35) |
@@ -50,6 +69,10 @@ All 101 numbered equations use consecutive numbers in manuscript order. [equatio
 | Mechanical response and its derivative | (84)–(85) |
 | Electromagnetic self-force | (88) |
 | Shared direction and simultaneous decision in Theorem 3 | (95)–(98) |
+| Registration, interface rule and endpoint comparison | (102)–(107) |
+| Reversible deformation and predicted release | (108)–(111) |
+| Second variation and a bound for restricted preparations | (112)–(113) |
+| Size tests and projected density | (114)–(116) |
 
 ## Source record
 
@@ -70,7 +93,7 @@ The comparison of pressure coefficients in Section 9.1 follows the [Giné and Mc
 
 ## Reproduce the calculations
 
-[NUMERICS.md](NUMERICS.md) describes the checks and the independent linear program for the minimax error. It also explains how to verify the confidence ellipsoid example in Appendix A. All four code and output files in the companion numerical archive are included directly in this project. The [numerical ZIP](Unruh_Radiation_and_Inertia_v4_3_Numerics.zip) contains the same files with a standalone guide. Its SHA-256 is `7f15915b4c069cb88d942855b7766923d43af92760cc7f153968f73b5f5e478c`. The pinned script uses the original equation numbers in its comments. Its reference to Eq. (70) corresponds to Eq. (84) here.
+[NUMERICS.md](NUMERICS.md) describes the checks and the independent linear program for the minimax error. It also explains how to verify the confidence ellipsoid example in Appendix A. All six code and output files in the companion numerical archive are included directly in this project. The [numerical ZIP](Unruh_Radiation_and_Inertia_v4_4_Numerics.zip) contains the same files with a standalone guide. Its SHA-256 is `db8b276eb0045d49aa7307145d90b1b4cb28cecaf406e791fdac282911dc7424`. The pinned script uses the original equation numbers in its comments. Its reference to Eq. (70) corresponds to Eq. (84) here.
 
 Run the following commands in this directory with Python 3. The reference run used Python 3.12.16, NumPy 2.3.5 and SciPy 1.17.0.
 
@@ -78,17 +101,18 @@ Run the following commands in this directory with Python 3. The reference run us
 python -m pip install -r requirements.txt
 python verify.py
 python verify_constitutive.py
+python verify_domains.py
 ```
 
 [verify.py](verify.py) works offline once the dependencies are installed. It evaluates the SI acceleration and pressure scales, the momentum translations, the Gaussian tail, the Airy moments, the LEP radii, the two historical pressure coefficients and the frequency response. For Table 7 the script normalizes the truncated Airy state by quadrature, adds the separated cosine profile and solves the second-moment constraint before rescaling to the physical mean.
 
 [verification_output.txt](verification_output.txt) records a successful run. Compare numerical values at the precision of the printed tables. The last digits can vary between numerical libraries. The script generates theoretical comparisons and uses no experimental data.
 
-[verify_constitutive.py](verify_constitutive.py) checks scale transport, the binding constraint and Table 8, possible signed forces at fixed rates, the cosmic terms, the signs of the energy balance, the response derivatives, the electromagnetic power balance, and the joint signal and proportionality test. It includes controls with and without a shared signal. [constitutive_output.txt](constitutive_output.txt) records a successful run. Both scripts use mathematical examples and run offline. Leave Python assertions enabled.
+[verify_constitutive.py](verify_constitutive.py) checks scale transport, the binding constraint and Table 8, possible signed forces at fixed rates, the cosmic terms, the signs of the energy balance, the response derivatives, the electromagnetic power balance, and the joint signal and proportionality test. It includes controls with and without a shared signal. [constitutive_output.txt](constitutive_output.txt) records a successful run. All three scripts run offline with the indicated dependencies installed. Leave Python assertions enabled.
 
 ## File integrity
 
-Run `sha256sum -c SHA256SUMS` to verify the four numerical files or `sha256sum -c RELEASE_SHA256SUMS` to verify all release files listed in the repository manifest. The SHA-256 digests below refer to the numerical files. The first two also match the pinned repository files.
+Run `sha256sum -c SHA256SUMS` to verify the six numerical files or `sha256sum -c RELEASE_SHA256SUMS` to verify all release files listed in the repository manifest. The SHA-256 digests below refer to the numerical files. The first two also match the pinned repository files.
 
 | File | SHA-256 |
 |---|---|
@@ -96,10 +120,12 @@ Run `sha256sum -c SHA256SUMS` to verify the four numerical files or `sha256sum -
 | `verification_output.txt` | `3b2ac05e62dfaa5b47aa50fc27741f66d0a37ada8f2c5867390f231081864cba` |
 | `verify_constitutive.py` | `7424dfee68e3203a7ea384a5f20a8b7b7399b2a6a54a4cb11cf70a9c3d59e1bf` |
 | `constitutive_output.txt` | `adabfcb879435615e0c175ad06ecca2b4b1f016133377c21fc7ef517dc7bf17a` |
+| `verify_domains.py` | `d3dbc7e5ba1309cb827fedad62ddcc2a4f4d4a252b7c0cd89a7e168043eb7513` |
+| `domains_output.txt` | `4e1311603634e6ac15596db2d50ebc0090f1d3d2b6a7b4eaa312ec02e041be45` |
 
 ## Supporting articles
 
-The seven supporting papers in [References](References/) retain their own licenses. The bibliography in the article links the remaining scholarly sources and records.
+The eight supporting papers in [References](References/) retain their own licenses. The bibliography in the article links the remaining scholarly sources and records.
 
 | Reference | File | Version or date |
 |---|---|---|
@@ -110,6 +136,7 @@ The seven supporting papers in [References](References/) retain their own licens
 | [14] | [Energy_as_Functional.pdf](References/Energy_as_Functional.pdf) | 20 August 2026 |
 | [15] | [Planck_Scale_Dimensional_Reduction.pdf](References/Planck_Scale_Dimensional_Reduction.pdf) | 2 September 2026 |
 | [26] | [Singular_Set_Mediated_Readability.pdf](References/Singular_Set_Mediated_Readability.pdf) | 24 July 2026 |
+| [35] | [Geometry_Companion_V10_16.pdf](References/Geometry_Companion_V10_16.pdf) | Version 10.16, 11 December 2026 |
 
 ## Public access to the cited editions
 
@@ -124,7 +151,7 @@ The dates below refer to the manuscripts. A catalogue or landing page may carry 
 
 ## Suggested citation
 
-Arellano-Peña, H. (2026). *Does Unruh Radiation Generate Inertia? Momentum uncertainty, horizon distance and the Planck mass. A TCGS–SEQUENTION analysis*. [Version 4.3.1](Unruh_Radiation_and_Inertia_v4_3_1.pdf). [Verification programs and reference outputs](Unruh_Radiation_and_Inertia_v4_3_Numerics.zip).
+Arellano-Peña, H. (2026). *Does Unruh Radiation Generate Inertia? Momentum uncertainty, horizon distance and the Planck mass. A TCGS–SEQUENTION analysis*. [Version 4.4](Unruh_Radiation_and_Inertia_v4_4.pdf). [Verification programs and reference outputs](Unruh_Radiation_and_Inertia_v4_4_Numerics.zip).
 
 ## Attribution
 
