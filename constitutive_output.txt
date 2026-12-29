@@ -22,4 +22,16 @@ silent   : A=0.000, R=0.000, passes=False, excludes=False
 Ellipsoid: signal minimum 3.818620224, residual maximum 0.593793259
 Common radius: residual upper bound 1.381379776, inconclusive
 Complex contrasts, gain perturbations and one-dimensional Hotelling limit verified.
+Fixed gains, sigma=0.1, joint region: A_hat > 2.3937932587, R_hat < 0.6062067413
+Fixed gains, sigma=0.1, separate tests: A_hat > 2.1668874351, R_hat < 0.8624659067
+Pass probability at A=2, R=0: joint 4.518249585e-05, separate 0.05
+Pass probability at A=5, R=1: joint 1.036762513e-05, separate 0.05
+Pass probability at A=2, R=1: joint 4.684361026e-10, separate 0.0025
+Pass probability at A=5, R=0.7: joint 0.09291989023, separate 0.9036677692
+Hotelling radius inflation at n=9, equal covariance shape: 31.398872596
+S_n/n=0.01 I_8: q(9)=12.364664357, q(14)=0.847808580, q(15)=0.772085520, first pass n=15
+S_n=0.01 I_8: q(10)=0.835078286, q(11)=0.463065895, first pass n=11
+Known tau=0.4, A=5, R=0.7, joint region: power(51)=0.8903681839, power(52)=0.9002261677, first n at 90% power=52
+Known tau=0.4, A=5, R=0.7, separate tests: power(15)=0.8860126674, power(16)=0.9036677692, first n at 90% power=16
+Block variances 0.09, 0.01: A_hat > 2.5135413148, R_hat < 0.8624659067, (5, 0.2) passes, power at (5, 0.7)=0.9036677692
 All constitutive checks passed.

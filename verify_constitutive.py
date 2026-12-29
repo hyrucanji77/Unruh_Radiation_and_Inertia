@@ -1,4 +1,4 @@
-"""Numerical checks for the TCGS–SEQUENTION results in version 4.
+"""Numerical checks for the TCGS–SEQUENTION results in version 4.3.
 
 Run with Python 3, NumPy and SciPy. All examples are constructed.
 Theorems 1–3 concern model restrictions and statistical decisions.
@@ -42,6 +42,8 @@ targets = np.array([m1+m2, m1+m2-Eb/c**2])
 mid = targets.mean()
 check(max(abs(targets-mid)), Eb/(2*c**2))
 check(max(abs(targets-targets[0])), Eb/c**2)
+# Convert constructed masses to inverse lengths to test the identity.
+# This does not evaluate a structural scale law from source data.
 Wb, W1, W2 = (targets[1]*c/hbar, m1*c/hbar, m2*c/hbar)
 check(Wb-W1-W2, -Eb/(hbar*c))
 # A second presentation halves both C and L, keeping C/L constant.
@@ -82,7 +84,7 @@ for cap in (0., 1., 2., 8., 50.):
     check(fit.fun,eps,1e-8)
     print(f"Lipschitz cap {cap:4.1f}: minimax error {eps:.8f}, LP and envelope agree")
 
-# Table 6. The common scale is fixed on the first transition only.
+# Table 8. The common scale is fixed on the first transition only.
 releases = np.array([Eb, 1.2])
 for row, expected in [([0.4, 0.6], 1.2), ([0.4, 0.4], 0.8), ([0., 0.], 0.)]:
     QA, QB = row
@@ -219,7 +221,7 @@ for j in range(2, 7):
     check(capacity,1/j)
     assert (capacity <= 0.25) == (j >= 4)
 
-# Section 12.4. Anisotropic confidence ellipsoid in real/imaginary coordinates.
+# Appendix A. Anisotropic confidence ellipsoid in real/imaginary coordinates.
 P4 = projection(g)
 P = np.block([[P4.real,-P4.imag],[P4.imag,P4.real]])
 Q = np.eye(8)-P
@@ -271,4 +273,130 @@ n, p = 18, 1
 cutoff = p*(n-1)/(n-p)*f.ppf(0.95,p,n-p)
 check(cutoff, t.ppf(0.975,n-1)**2,1e-9)
 print("Complex contrasts, gain perturbations and one-dimensional Hotelling limit verified.")
+
+
+def verify_fixed_gain_statistics():
+    """Exact Gaussian pass probabilities and conditional Hotelling radii."""
+    import numpy as np
+    from scipy.stats import chi2, f, ncx2
+
+    p, rank = 8, 2
+    s, eps, alpha = 2., 1., 0.05
+    t = np.sqrt(chi2.ppf(1-alpha, p))
+    close = np.testing.assert_allclose
+
+    def cutoffs(sigma):
+        # sigma is the known standard deviation of each real mean coordinate.
+        joint = s + t*sigma, eps - t*sigma
+        separate = (sigma*np.sqrt(ncx2.isf(alpha, rank, (s/sigma)**2)),
+                    sigma*np.sqrt(ncx2.ppf(alpha, p-rank, (eps/sigma)**2)))
+        return joint, separate
+
+    def pass_probability(A, R, sigma, thresholds):
+        # Orthogonal projections of isotropic Gaussian noise are independent.
+        lower, upper = thresholds
+        if upper <= 0:
+            return 0.
+        return (ncx2.sf((lower/sigma)**2, rank, (A/sigma)**2)
+                * ncx2.cdf((upper/sigma)**2, p-rank, (R/sigma)**2))
+
+    rules = ("joint region", "separate tests")
+    sigma = 0.1
+    thresholds = cutoffs(sigma)
+    close(thresholds, [[2.39379325865, 0.60620674135],
+                       [2.16688743508, 0.86246590668]], rtol=1e-10)
+    for name, (lower, upper) in zip(rules, thresholds):
+        print(f"Fixed gains, sigma=0.1, {name}: A_hat > {lower:.10f}, R_hat < {upper:.10f}")
+    for A, R, expected in [
+            (2., 0., (4.51824958496e-5, alpha)),
+            (5., 1., (1.03676251275e-5, alpha)),
+            (2., 1., (4.68436102626e-10, alpha**2)),
+            (5., 0.7, (0.0929198902261, 0.903667769239))]:
+        probs = [pass_probability(A, R, sigma, pair) for pair in thresholds]
+        close(probs, expected, rtol=1e-9)
+        print(f"Pass probability at A={A:g}, R={R:g}: joint {probs[0]:.10g}, "
+              f"separate {probs[1]:.10g}")
+
+    # Hold measured norms (5, 0.2) fixed. These comparisons condition on
+    # observed covariance matrices and do not determine prospective power.
+    n = np.arange(p+1, 16)
+    hotelling = np.sqrt(p*(n-1)/(n-p)*f.ppf(1-alpha, p, n-p))
+    mean_fixed = 0.1*hotelling
+    replicate_fixed = mean_fixed/np.sqrt(n)
+    margin = min(5.-s, eps-0.2)
+    close(hotelling[0]/t, 31.3988725959, rtol=1e-10)
+    close(mean_fixed[[0, -2, -1]], [12.3646643575, 0.84780857989, 0.77208552035],
+          rtol=1e-10)
+    close(replicate_fixed[1:3], [0.83507828635, 0.46306589517], rtol=1e-10)
+    assert n[mean_fixed < margin][0] == 15
+    assert n[replicate_fixed < margin][0] == 11
+    print(f"Hotelling radius inflation at n=9, equal covariance shape: {hotelling[0]/t:.9f}")
+    print(f"S_n/n=0.01 I_8: q(9)={mean_fixed[0]:.9f}, q(14)={mean_fixed[-2]:.9f}, "
+          f"q(15)={mean_fixed[-1]:.9f}, first pass n=15")
+    print(f"S_n=0.01 I_8: q(10)={replicate_fixed[1]:.9f}, "
+          f"q(11)={replicate_fixed[2]:.9f}, first pass n=11")
+
+    # Prospective design with independent replicates and known covariance.
+    # Enumerate all smaller counts, avoiding any assumption of monotonicity.
+    tau, target = 0.4, 0.90
+    powers = []
+    for count in range(1, 53):
+        sigma = tau/np.sqrt(count)
+        powers.append([pass_probability(5., 0.7, sigma, pair) for pair in cutoffs(sigma)])
+    for name, column, minimum, expected in zip(
+            rules, np.asarray(powers).T, (52, 16),
+            [(0.890368183898, 0.900226167694), (0.886012667405, 0.903667769239)]):
+        first = np.flatnonzero(column >= target)[0] + 1
+        assert first == minimum
+        previous, current = column[first-2:first]
+        close([previous, current], expected, rtol=1e-10)
+        print(f"Known tau=0.4, A=5, R=0.7, {name}: power({first-1})={previous:.10f}, "
+              f"power({first})={current:.10f}, first n at 90% power={first}")
+
+
+verify_fixed_gain_statistics()
+
+
+
+
+def verify_block_anisotropy():
+    """Fixed orthogonal projections, known V = 0.09 P + 0.01 Q."""
+    import numpy as np
+    from scipy.integrate import quad
+    from scipy.special import gammainc
+    from scipy.stats import ncx2
+
+    alpha, s, eps = 0.05, 2., 1.
+    sp, sq = 0.3, 0.1
+    ac = sp*np.sqrt(ncx2.isf(alpha, 2, (s/sp)**2))
+    rc = sq*np.sqrt(ncx2.ppf(alpha, 6, (eps/sq)**2))
+    np.testing.assert_allclose([ac, rc], [2.513541314776, 0.862465906680], rtol=1e-11)
+
+    def ball_probability(k, mean_norm, sd, radius):
+        # Standardize, rotate the mean to the first axis, and condition on
+        # that coordinate. The other k-1 squared coordinates sum to chi-square.
+        m, b = mean_norm/sd, radius/sd
+
+        def integrand(x):
+            mass = gammainc((k-1)/2, max(0., b*b-x*x)/2)
+            return np.exp(-0.5*(x-m)**2)*mass/np.sqrt(2*np.pi)
+
+        value, error = quad(integrand, -b, b, epsabs=2e-13, epsrel=2e-13)
+        assert error < 1e-11
+        return value
+
+    tails = [1-ball_probability(2, s, sp, ac), ball_probability(6, eps, sq, rc)]
+    np.testing.assert_allclose(tails, [alpha, alpha], rtol=0., atol=1e-11)
+    observed = (5., 0.2)
+    assert observed[0] > ac and observed[1] < rc
+    # A separate power calculation at the stipulated true norms (5, 0.7).
+    power = ncx2.sf((ac/sp)**2, 2, (5/sp)**2)*ncx2.cdf((rc/sq)**2, 6, (0.7/sq)**2)
+    integral = (1-ball_probability(2, 5., sp, ac))*ball_probability(6, 0.7, sq, rc)
+    np.testing.assert_allclose([power, integral], 0.903667769239, rtol=1e-11)
+    print(f"Block variances 0.09, 0.01: A_hat > {ac:.10f}, R_hat < {rc:.10f}, "
+          f"(5, 0.2) passes, power at (5, 0.7)={power:.10f}")
+
+
+verify_block_anisotropy()
+
 print("All constitutive checks passed.")
