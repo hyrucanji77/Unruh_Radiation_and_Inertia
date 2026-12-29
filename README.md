@@ -5,7 +5,7 @@ Henry Arellano-Peña · Version 4.3 · 29 December 2026
 *Momentum uncertainty, horizon distance and the Planck mass*  
 *A TCGS–SEQUENTION analysis*
 
-[Version 4.3 numerical supplement](Unruh_Radiation_and_Inertia_v4_3_Numerics.zip) · [Reproduction guide](NUMERICS.md) · [Version 4.2 archive](Unruh_Radiation_and_Inertia_v4_2_Numerics.zip)
+[Read the Version 4.3 paper](Unruh_Radiation_and_Inertia_v4_3.pdf) · [Version 4.3 numerical supplement](Unruh_Radiation_and_Inertia_v4_3_Numerics.zip) · [Reproduction guide](NUMERICS.md) · [Version 4.2 archive](Unruh_Radiation_and_Inertia_v4_2_Numerics.zip)
 
 Which information about an accelerated system is sufficient to predict its mass and its mechanical response? This paper examines the proposed conversion of momentum uncertainty into a directed impulse. It derives a sharp localization bound, tests whether the same inputs can distinguish two binding states, and specifies how to test a common mechanical response across carriers.
 
@@ -23,7 +23,7 @@ Version 4.1 used the Version 4 supplement unchanged. The [archived 4.1 repositor
 
 The [baseline calculation archive](https://github.com/hyrucanji77/TCGS-SEQUENTION-protocol/tree/0f9fcbe59afbe63634e466fe6d19607fb025bf0e/papers/unruh_radiation_and_inertia) contains the unchanged baseline files `verify.py` and `verification_output.txt`. The additional calculations for Version 4.3 are in [verify_constitutive.py](verify_constitutive.py) and [constitutive_output.txt](constitutive_output.txt) in this repository. The table of source passages links to Mike McCulloch’s video. The [timestamped transcript](Sources/Unruh_radiation.txt) preserves the original spelling and timestamps for source checking. The transcript and supporting articles retain their respective rights and licenses.
 
-Version 4.3 preserves the 101 equation numbers. Table 1 is a notation guide. Table 6 reports the fixed-gain decision probabilities. The Airy and binding examples are Tables 7 and 8.
+Version 4.3 preserves the 101 equation numbers. Table 1 is a notation guide. Table 6 reports the fixed-gain decision probabilities. The Airy and binding examples are Tables 7 and 8. The [pinned numerical commit](https://github.com/hyrucanji77/Unruh_Radiation_and_Inertia/tree/db7721e66ba29109c6a544dc936c3ed60e29e233) contains both supplements and the exact scripts used for the article.
 
 ## Constitutive analysis
 
@@ -116,7 +116,7 @@ The dates below refer to the manuscripts. A catalogue or landing page may carry 
 
 ## Suggested citation
 
-Arellano-Peña, H. (2026). *Does Unruh Radiation Generate Inertia? Momentum uncertainty, horizon distance and the Planck mass. A TCGS–SEQUENTION analysis*. Version 4.3, numerical supplement. [Verification programs and reference outputs](Unruh_Radiation_and_Inertia_v4_3_Numerics.zip).
+Arellano-Peña, H. (2026). *Does Unruh Radiation Generate Inertia? Momentum uncertainty, horizon distance and the Planck mass. A TCGS–SEQUENTION analysis*. [Version 4.3](Unruh_Radiation_and_Inertia_v4_3.pdf). [Verification programs and reference outputs](Unruh_Radiation_and_Inertia_v4_3_Numerics.zip).
 
 ## Attribution
 
